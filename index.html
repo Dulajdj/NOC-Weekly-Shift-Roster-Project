@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Shift Roster - Input</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f7fa;
+      font-family: 'Inter', Arial, sans-serif;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      background: linear-gradient(90deg, #cbcbcb 0%, #aaabad 100%);
+      padding:32px 0 24px 0;
+      border-radius:18px 18px 0 0;
+      box-shadow:0 4px 16px rgba(79,141,253,0.08);
+    }
+    header img {
+      height:56px;
+      margin-left:32px;
+      margin-right:24px;
+    }
+    header h1 {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    main {
+      max-width: 700px;
+      margin: 32px auto;
+      background: #fff;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+      padding: 32px 24px;
+    }
+    section {
+      border-radius: 14px;
+      border: 1px solid #eaf0fa;
+      background: #f7fafc;
+      box-shadow: 0 2px 8px rgba(79,141,253,0.07);
+      padding: 24px 18px;
+    }
+    label {
+      color: #1B2A4B;
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input[type="date"], input[type="text"] {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      background: #fff;
+      color: #222;
+      margin-bottom: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    input[type="date"]:focus, input[type="text"]:focus {
+      border-color: #4F8DFD;
+      outline: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th {
+      background: #eaf0fa;
+      color: #1B2A4B;
+      font-weight: 600;
+      padding: 12px 8px;
+      text-align: left;
+    }
+    td {
+      padding: 10px 8px;
+      background: #fff;
+      color: #222;
+    }
+    tr:nth-child(even) td {
+      background: #f6f8fb;
+    }
+    .btn-main {
+      background: linear-gradient(90deg, #4F8DFD 0%, #38bdf8 100%);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(79,141,253,0.09);
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-main:hover {
+      background: #1B2A4B;
+      color: #fff;
+    }
+    .btn-clear {
+      background: #fff;
+      color: #1B2A4B;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-right: 12px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-clear:hover {
+      background: #eaf0fa;
+      color: #4F8DFD;
+    }
+    footer {
+      text-align: center;
+      color: #6c7a89;
+      padding: 24px 0 12px 0;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img style = "width:140px; height:auto" src="assets/img/logo.png" alt="Logo">
+    <div style="flex:1;">
+      <h1 style="color:#000000; font-size:2rem; font-weight:600; text-align:center; margin:0; letter-spacing:1px;">
+        Weekly Shift Roster (NOC)
+      </h1>
+    </div>
+  </header>
+  <main>
+    <section>
+      <form id="rosterForm">
+        <div style="margin-bottom:18px;">
+          <label for="weekStart">Week start date (Monday):</label>
+          <input type="date" id="weekStart" name="weekStart" required />
+        </div>
+        <div style="margin-bottom:18px;">
+          <label for="title">Roster title:</label>
+          <input type="text" id="title" name="title" placeholder="Weekly Shift Roster - NOC" />
+        </div>
+        <div class="overflow-x-auto">
+          <table id="dayInputTable" aria-label="Per day shift input table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Day Shift</th>
+                <th>Night 10-2</th>
+                <th>Night 2-6</th>
+              </tr>
+            </thead>
+            <tbody id="dayBody">
+              <tr data-day="mon">
+                <td>Monday</td>
+                <td><input type="text" name="mon_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="mon_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="mon_n26" placeholder="Comma separated names"></td>
+              </tr>
+              <tr data-day="tue">
+                <td>Tuesday</td>
+                <td><input type="text" name="tue_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="tue_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="tue_n26" placeholder="Comma separated names"></td>
+              </tr>
+              <tr data-day="wed">
+                <td>Wednesday</td>
+                <td><input type="text" name="wed_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="wed_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="wed_n26" placeholder="Comma separated names"></td>
+              </tr>
+              <tr data-day="thu">
+                <td>Thursday</td>
+                <td><input type="text" name="thu_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="thu_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="thu_n26" placeholder="Comma separated names"></td>
+              </tr>
+              <tr data-day="fri">
+                <td>Friday</td>
+                <td><input type="text" name="fri_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="fri_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="fri_n26" placeholder="Comma separated names"></td>
+              </tr>
+              <tr data-day="sat">
+                <td>Saturday</td>
+                <td><input type="text" name="sat_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="sat_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="sat_n26" placeholder="Comma separated names"></td>
+              </tr>
+              <tr data-day="sun">
+                <td>Sunday</td>
+                <td><input type="text" name="sun_day" placeholder="Comma separated names"></td>
+                <td><input type="text" name="sun_n102" placeholder="Comma separated names"></td>
+                <td><input type="text" name="sun_n26" placeholder="Comma separated names"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:24px; display:flex; justify-content:flex-end;">
+          <button type="button" id="clearAllBtn" class="btn-clear">Clear all</button>
+          <button type="submit" class="btn-main">Save & View Roster</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <small>Frontend only • HTML/CSS/JS</small>
+  </footer>
+  <script src="assets/js/input.js"></script>
+</body>
+</html>
+
+
